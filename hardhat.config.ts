@@ -1,13 +1,13 @@
-require("@nomiclabs/hardhat-waffle");
-require("dotenv").config();
-require("@nomiclabs/hardhat-ethers")
-require("@nomiclabs/hardhat-etherscan")
-require("./tasks/block-number")
-require("hardhat-gas-reporter")
-require("solidity-coverage")
+import "@nomiclabs/hardhat-waffle";
+import "dotenv/config";
+import "@nomiclabs/hardhat-ethers"
+import "@nomiclabs/hardhat-etherscan"
+import "./tasks/block-number"
+import "hardhat-gas-reporter"
+import "solidity-coverage"
+import "@typechain/hardhat"
 /** @type import('hardhat/config').HardhatUserConfig */
 
-console.log(process.env.COINMARKETCAP_API_KEY)
 module.exports = {
   defaultNetwork: "hardhat",
   networks: {
@@ -24,7 +24,7 @@ module.exports = {
   },
   solidity: "0.8.8",
   etherscan: {
-    apiKey: "3EY6V9J8WXXBC8QIG99VCSTW3KZ88JAS8Q"
+    apiKey: process.env.ETHERSCAN_API_KEY
   },
   gasReporter: {
     enabled: true,
@@ -33,5 +33,9 @@ module.exports = {
     currency: "USD",
     coinmarketcap: process.env.COINMARKETCAP_API_KEY,
     etherscan: process.env.ETHERSCAN_API_KEY
-  }
+  },
+  typechain: {
+    outDir: "typechain",
+    target: "ethers-v5",
+  },
 }

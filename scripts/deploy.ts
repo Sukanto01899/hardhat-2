@@ -1,7 +1,7 @@
-const { ethers, run, network } = require("hardhat");
+import { ethers, run, network } from "hardhat";
 
 async function main() {
-    const factory = await ethers.getContractFactory("SimpleStorage")
+    const factory = await ethers.getContractFactory("FundMe")
     console.log("Deploying...")
     const contract = await factory.deploy();
     await contract.deployed();
@@ -13,7 +13,7 @@ async function main() {
     }
 }
 
-async function verify(contractAddress, args) {
+async function verify(contractAddress : string, args: any[]) {
     console.log("Verifying contract...")
     try {
         await run("verify:verify", { address: contractAddress, constructorArguments: args })
